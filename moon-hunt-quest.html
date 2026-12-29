@@ -263,14 +263,14 @@ return out}
 function xrStep(dt,frame){xrx=xry=0;const on=ren.xr.isPresenting;panel.visible=on;if(!on){rig.position.set(0,0,0);rig.rotation.y=0;hvx=hvz=0;paws.forEach(m=>m.visible=false);return}
 let{trig,grip}=hands(dt,frame);for(const src of ren.xr.getSession().inputSources){const g=src.gamepad;if(!g)continue;const ax=g.axes[2]||0,ay=g.axes[3]||0;
 if(src.handedness=='right'){if(Math.abs(ax)>.7&&!snap){yaw-=Math.sign(ax)*Math.PI/6;snap=true}if(Math.abs(ax)<.3)snap=false}
-trig=trig||!!(g.buttons[0]&&g.buttons[0].pressed);grip=grip||!!(g.buttons[1]&&g.buttons[1].pressed)}
+trig=trig||!!(g.buttons[0]&&g.buttons[0].pressed);grip=grip||!!(g.buttons[1]&&g.buttons[1].pressed)||!!(src.handedness=='left'&&g.buttons[4]&&g.buttons[4].pressed)}
 if(trig&&!held.t){if(run)pounce();else if(performance.now()-ended>2000)begin(vmode)}if(grip&&!held.g){if(run)leave();else vmode=(vmode+1)%4}held={t:trig,g:grip};
 rig.rotation.y=yaw+Math.PI;hd.set(0,0,-1).applyQuaternion(cam.quaternion);
 if(me&&run){p.a=yaw+Math.atan2(-hd.x,-hd.z);rig.position.set(me.g.position.x,.9-headY+hop+me.g.position.y,me.g.position.z)}
 const g=hc.getContext('2d');g.clearRect(0,0,1024,256);g.fillStyle='#000a';g.fillRect(0,0,1024,256);g.fillStyle='#fff';g.textAlign='center';g.font='36px Georgia';
 if(run&&cd>0){g.fillText($('cdr').textContent,512,90);g.fillText('Starting in '+Math.ceil(cd),512,180)}else if(run){g.fillText('Score '+score+'   '+Math.max(0,Math.ceil(time))+'s   '+$('say').textContent,512,60);
-g.fillStyle='#d8334a';g.fillRect(212,100,600*Math.max(0,p.hp)/p.max,40);g.fillStyle='#e8b933';g.fillRect(212,170,600*p.st/100,40)}
-else{g.fillText('Trigger: play   Grip: change mode ('+['Classic','Relic Hunt','Blackout','Frenzy'][vmode]+')',512,70);g.fillText('Touch the ground and push back to move; push down to hop',512,140);g.fillText('Attack: trigger or right pinch. Menu: grip or hold left pinch',512,210)}
+g.fillStyle='#d8334a';g.fillRect(212,100,600*Math.max(0,p.hp)/p.max,40);g.fillStyle='#e8b933';g.fillRect(212,170,600*p.st/100,40);g.fillStyle='#fff';g.font='28px Georgia';g.fillText('X = menu',512,246)}
+else{g.fillText('Trigger: play   X: change mode ('+['Classic','Relic Hunt','Blackout','Frenzy'][vmode]+')',512,70);g.fillText('Touch the ground and push back to move; push down to hop',512,140);g.fillText('Attack: trigger or right pinch. Menu: X, grip or hold left pinch',512,210)}
 ht.needsUpdate=true}
 $('quest').onclick=async()=>{try{const ses=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','hand-tracking']});ren.xr.enabled=true;$('title').style.display='none';await ren.xr.setSession(ses)}catch(e){$('quest').textContent='VR not available here'}};
 </script></body></html>
